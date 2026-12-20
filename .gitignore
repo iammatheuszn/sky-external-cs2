@@ -1,0 +1,16 @@
+.vs/
+x64/
+Sky External/x64/
+Debug/
+Release/
+*.user
+*.suo
+*.pdb
+*.obj
+*.ilk
+*.idb
+*.ipch
+*.tlog
+*.log
+*.tmp
+ipch/

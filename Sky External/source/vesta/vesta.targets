@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <VestaRoot Condition="'$(VestaRoot)'==''">D:\Downloads\vesta-main</VestaRoot>
+    <VestaBuildDir>$(ProjectDir)..\x64\vesta-build</VestaBuildDir>
+    <VestaCMake Condition="'$(VestaCMake)'==''">$(VSInstallDir)Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe</VestaCMake>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <AdditionalDependencies>$(VestaBuildDir)\$(Configuration)\SkyVesta.lib;windowscodecs.lib;ole32.lib;winmm.lib;xaudio2.lib;ntdll.lib;advapi32.lib;shell32.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="BuildSkyVesta" BeforeTargets="ClCompile">
+    <Error Condition="'$(Platform)'!='x64'" Text="The Vesta integration requires the x64 configuration." />
+    <Error Condition="!Exists('$(VestaRoot)\src\features\aimbot\aimbot_trigger.cpp')" Text="Vesta source not found. Set the VestaRoot build property to the original vesta-main folder." />
+    <Error Condition="!Exists('$(VestaCMake)')" Text="CMake is missing. Install the Visual Studio C++ CMake tools or set VestaCMake to cmake.exe." />
+    <Exec Command="&quot;$(VestaCMake)&quot; -S &quot;$(ProjectDir)source\vesta&quot; -B &quot;$(VestaBuildDir)&quot; -G &quot;Visual Studio 18 2026&quot; -A x64 -DVESTA_ROOT=&quot;$(VestaRoot)&quot; -DSTOPPED_GUI_ROOT=&quot;$(StoppedGuiRoot).&quot;" />
+    <Exec Command="&quot;$(VestaCMake)&quot; --build &quot;$(VestaBuildDir)&quot; --config $(Configuration) --target sky_vesta_bundle --parallel 4" />
+  </Target>
+  <Target Name="CopyVestaNotices" AfterTargets="Build">
+    <ItemGroup>
+      <VestaNotice Include="$(VestaRoot)\LICENSE;$(VestaRoot)\NOTICE;$(VestaRoot)\THIRD_PARTY_NOTICES.md" />
+    </ItemGroup>
+    <Copy SourceFiles="@(VestaNotice)" DestinationFolder="$(OutDir)Vesta-Licenses" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
