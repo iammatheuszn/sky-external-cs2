@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
+    <UseStructuredOutput>false</UseStructuredOutput>
     <StoppedGuiRoot Condition="'$(StoppedGuiRoot)'==''">$(MSBuildThisFileDirectory)external\stopped-gui\</StoppedGuiRoot>
     <TargetName>Sky External</TargetName>
     <VCProjectVersion>17.0</VCProjectVersion>

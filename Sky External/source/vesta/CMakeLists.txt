@@ -1,4 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
+list(APPEND CMAKE_VS_GLOBALS "UseStructuredOutput=false")
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES CMAKE_VS_GLOBALS)
 project(SkyVesta VERSION 1.2.5 LANGUAGES C CXX)
 
 if(NOT WIN32 OR NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
@@ -175,7 +177,7 @@ target_link_libraries(sky_vesta PRIVATE freetype meshoptimizer lz4_static libzst
 target_compile_definitions(sky_vesta PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX _WIN32_WINNT=0x0A00
     _CRT_SECURE_NO_WARNINGS VESTA_ENABLE_CONSOLE=0 VESTA_SHOT_TRACE_ENABLED=0 VESTA_JOURNAL_CONFIGURATION="$<CONFIG>")
 target_compile_options(sky_vesta PRIVATE /utf-8 /W4 /Gy /bigobj /Zc:preprocessor /MP4)
-target_precompile_headers(sky_vesta PRIVATE "${engine}/stdafx.hpp")
+target_precompile_headers(sky_vesta PRIVATE "<stdafx.hpp>")
 set_source_files_properties("${STOPPED_GUI_ROOT}/misc/freetype/imgui_freetype.cpp" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/SkyVesta.lib"
     COMMAND "${CMAKE_AR}" /NOLOGO "/OUT:${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/SkyVesta.lib"
