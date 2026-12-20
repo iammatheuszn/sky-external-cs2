@@ -14,3 +14,4 @@ Release/
 *.log
 *.tmp
 ipch/
+!Sky External/external/stopped-gui/examples/packages/**

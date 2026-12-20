@@ -20,19 +20,24 @@ set(FT_DISABLE_BZIP2 ON CACHE BOOL "" FORCE)
 set(FT_DISABLE_PNG ON CACHE BOOL "" FORCE)
 set(FT_DISABLE_HARFBUZZ ON CACHE BOOL "" FORCE)
 set(FT_DISABLE_BROTLI ON CACHE BOOL "" FORCE)
-FetchContent_Declare(freetype GIT_REPOSITORY https://github.com/freetype/freetype.git GIT_TAG VER-2-13-2 GIT_SHALLOW TRUE)
-FetchContent_Declare(meshoptimizer GIT_REPOSITORY https://github.com/zeux/meshoptimizer.git GIT_TAG v1.2 GIT_SHALLOW TRUE)
+set(archives "${CMAKE_CURRENT_SOURCE_DIR}/../../external/archives")
+FetchContent_Declare(freetype URL "${archives}/freetype.tar.gz"
+    URL_HASH SHA256=5e8318da135b9a79bf211fa467d5a76eacf517be80438dd2d763402910fcea19 DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+FetchContent_Declare(meshoptimizer URL "${archives}/meshoptimizer.tar.gz"
+    URL_HASH SHA256=cd97d17e8f5f643bfc3cd07998f16ddab2fd0d632209631fab4c13a6db88571a DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 set(LZ4_BUILD_CLI OFF CACHE BOOL "" FORCE)
 set(LZ4_BUILD_LEGACY_LZ4C OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(lz4 GIT_REPOSITORY https://github.com/lz4/lz4.git GIT_TAG v1.9.4 GIT_SHALLOW TRUE SOURCE_SUBDIR build/cmake)
+FetchContent_Declare(lz4 URL "${archives}/lz4.tar.gz"
+    URL_HASH SHA256=57db6fdd6c90dae7652a4d4d2039451d727f884bc273cfa5ecfe07e3d80ccc50 DOWNLOAD_EXTRACT_TIMESTAMP TRUE SOURCE_SUBDIR build/cmake)
 set(ZSTD_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
 set(ZSTD_BUILD_SHARED OFF CACHE BOOL "" FORCE)
 set(ZSTD_BUILD_STATIC ON CACHE BOOL "" FORCE)
 set(ZSTD_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(ZSTD_LEGACY_SUPPORT OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(zstd GIT_REPOSITORY https://github.com/facebook/zstd.git GIT_TAG v1.5.6 GIT_SHALLOW TRUE SOURCE_SUBDIR build/cmake)
-FetchContent_Declare(nlohmann_json URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
-    URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+FetchContent_Declare(zstd URL "${archives}/zstd.tar.gz"
+    URL_HASH SHA256=694d5b788e5df3bb3cfb51f6bcb587e870e93d061343e81e0e2e033025a6945e DOWNLOAD_EXTRACT_TIMESTAMP TRUE SOURCE_SUBDIR build/cmake)
+FetchContent_Declare(nlohmann_json URL "${archives}/nlohmann_json.tar.gz"
+    URL_HASH SHA256=c3ba90ab818a0bbe91c1e80606b255d47ac189f844d0726b9c1da030f8a91fca DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(freetype meshoptimizer lz4 zstd nlohmann_json)
 
 set(engine "${VESTA_ROOT}/src")

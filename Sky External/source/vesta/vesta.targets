@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <VestaRoot Condition="'$(VestaRoot)'==''">D:\Downloads\vesta-main</VestaRoot>
-    <VestaBuildDir>$(ProjectDir)..\x64\vesta-build</VestaBuildDir>
+    <VestaRoot Condition="'$(VestaRoot)'==''">$(ProjectDir)external\vesta</VestaRoot>
+    <VestaBuildDir Condition="'$(VestaBuildDir)'==''">$(ProjectDir)..\x64\vesta-build-$(PlatformToolset)</VestaBuildDir>
     <VestaCMake Condition="'$(VestaCMake)'==''">$(VSInstallDir)Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe</VestaCMake>
+    <VestaGenerator Condition="'$(VestaGenerator)'=='' and '$(VisualStudioVersion)' &gt;= '18.0'">Visual Studio 18 2026</VestaGenerator>
+    <VestaGenerator Condition="'$(VestaGenerator)'==''">Visual Studio 17 2022</VestaGenerator>
+    <VestaVSInstance>$([System.IO.Path]::GetFullPath('$(VSInstallDir).'))</VestaVSInstance>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <Link>
@@ -12,9 +15,9 @@
   </ItemDefinitionGroup>
   <Target Name="BuildSkyVesta" BeforeTargets="ClCompile">
     <Error Condition="'$(Platform)'!='x64'" Text="The Vesta integration requires the x64 configuration." />
-    <Error Condition="!Exists('$(VestaRoot)\src\features\aimbot\aimbot_trigger.cpp')" Text="Vesta source not found. Set the VestaRoot build property to the original vesta-main folder." />
+    <Error Condition="!Exists('$(VestaRoot)\src\features\aimbot\aimbot_trigger.cpp')" Text="Bundled Vesta sources are missing. Extract the complete repository, including Sky External\external\vesta." />
     <Error Condition="!Exists('$(VestaCMake)')" Text="CMake is missing. Install the Visual Studio C++ CMake tools or set VestaCMake to cmake.exe." />
-    <Exec Command="&quot;$(VestaCMake)&quot; -S &quot;$(ProjectDir)source\vesta&quot; -B &quot;$(VestaBuildDir)&quot; -G &quot;Visual Studio 18 2026&quot; -A x64 -DVESTA_ROOT=&quot;$(VestaRoot)&quot; -DSTOPPED_GUI_ROOT=&quot;$(StoppedGuiRoot).&quot;" />
+    <Exec Command="&quot;$(VestaCMake)&quot; -S &quot;$(ProjectDir)source\vesta&quot; -B &quot;$(VestaBuildDir)&quot; -G &quot;$(VestaGenerator)&quot; -A x64 -T &quot;$(PlatformToolset)&quot; -DCMAKE_GENERATOR_INSTANCE=&quot;$(VestaVSInstance)&quot; -DVESTA_ROOT=&quot;$(VestaRoot)&quot; -DSTOPPED_GUI_ROOT=&quot;$(StoppedGuiRoot).&quot;" />
     <Exec Command="&quot;$(VestaCMake)&quot; --build &quot;$(VestaBuildDir)&quot; --config $(Configuration) --target sky_vesta_bundle --parallel 4" />
   </Target>
   <Target Name="CopyVestaNotices" AfterTargets="Build">

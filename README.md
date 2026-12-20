@@ -2,6 +2,33 @@
 
 External overlay for Counter-Strike 2.
 
+## Build
+
+Extract or clone the complete repository. Open `Sky External.sln`, select
+`Release | x64`, then build the solution. Do not send only the `.sln` or `.vcxproj`.
+
+Prerequisites: Windows x64, Visual Studio 2022 with an up-to-date MSVC v143
+toolset, or Visual Studio 2026 with MSVC v145; install Desktop development with
+C++, a Windows 10/11 SDK and C++ CMake tools for Windows. Use the CMake bundled
+with your Visual Studio installation (minimum project requirement: CMake 3.24).
+The code requires C++23 library support. The available supported toolset and
+matching Visual Studio generator are selected automatically.
+
+The original GUI, Vesta sources, D3DX package and pinned dependency source
+archives are included under `Sky External/external`. No sibling `Stopped Gui Cs2`
+folder, `D:` drive, Git installation or dependency download is required to build.
+Keep that directory intact. Build outputs are under `x64/Release`; distribute
+the executable together with the DLLs and license notices in that directory.
+
+For a Developer PowerShell prompt, from the repository root:
+
+```powershell
+msbuild '.\Sky External.sln' /m /p:Configuration=Release /p:Platform=x64
+```
+
+Other operating systems and 32-bit builds are not supported. A successful build
+on one machine does not certify every compiler version or runtime environment.
+
 ## Features
 
 - **Aimbot** — key bind, hold/toggle mode, team and visibility checks, maximum distance, horizontal/vertical smoothing, hitbox selection, elliptical FOV and color.
