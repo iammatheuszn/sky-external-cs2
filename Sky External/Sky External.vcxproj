@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <StoppedGuiRoot Condition="'$(StoppedGuiRoot)'==''">$(MSBuildThisFileDirectory)..\..\Stopped Gui Cs2\</StoppedGuiRoot>
+    <TargetName>Sky External</TargetName>
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{19813b60-bd94-432a-a3b7-2a807d1a6daf}</ProjectGuid>
+    <RootNamespace>Sky External</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IncludePath>external\json;$(IncludePath);$(ProjectDir)external\json</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);;$(ProjectDir)external\json</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d9.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d9.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d9.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ResourceCompile Include="source\resource.rc" />
+    <ClCompile Include="source\features\fov.cpp" />
+    <ClCompile Include="source\features\frame.cpp" />
+    <ClCompile Include="source\features\bhop.cpp" />
+    <ClCompile Include="source\features\jumpbug.cpp" />
+    <ClCompile Include="source\features\edgejump.cpp" />
+    <ClCompile Include="source\features\nade_helper.cpp" />
+    <ClCompile Include="source\features\glow.cpp" />
+    <ClCompile Include="source\features\noflash.cpp" />
+    <ClCompile Include="source\features\triggerbot.cpp" />
+    <ClCompile Include="source\features\rcs.cpp" />
+    <ClCompile Include="source\features\aimbot.cpp" />
+    <ClCompile Include="source\features\shadowplay\ShadowPlayPatch.cpp" />
+    <ClCompile Include="source\radar\radar_web.cpp" />
+    <ClCompile Include="source\menu\menu.cpp" />
+    <ClCompile Include="source\menu\sky_menu.cpp" />
+    <ClCompile Include="source\menu\profile.cpp" />
+    <ClCompile Include="source\main.cpp" />
+    <ClCompile Include="$(StoppedGuiRoot)imgui.cpp" />
+    <ClCompile Include="$(StoppedGuiRoot)imgui_demo.cpp" />
+    <ClCompile Include="$(StoppedGuiRoot)imgui_draw.cpp" />
+    <ClCompile Include="$(StoppedGuiRoot)backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="$(StoppedGuiRoot)backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="$(StoppedGuiRoot)imgui_tables.cpp" />
+    <ClCompile Include="$(StoppedGuiRoot)imgui_widgets.cpp" />
+    <ClCompile Include="$(StoppedGuiRoot)examples\example_win32_directx11\main.cpp">
+      <ObjectFileName>$(IntDir)stopped_gui_main.obj</ObjectFileName>
+      <PreprocessorDefinitions>main=StoppedGuiMain;ImGui_ImplDX11_Init=InitializeStoppedGui;TEMPLEWARE_STOPPED_GUI_HOST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ForcedIncludeFiles>$(ProjectDir)source\menu\stopped_host.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="source\offsets\offsets.cpp" />
+    <ClCompile Include="source\offsets\offsets.h" />
+    <ClCompile Include="source\threads\threads.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="external\json\json.hpp" />
+    <ClInclude Include="source\features\frame.h" />
+    <ClInclude Include="source\config\config.h" />
+    <ClInclude Include="source\features\fov.h" />
+    <ClInclude Include="source\features\bhop.h" />
+    <ClInclude Include="source\features\jumpbug.h" />
+    <ClInclude Include="source\features\edgejump.h" />
+    <ClInclude Include="source\features\nade_helper.h" />
+    <ClInclude Include="source\resources\nades\nade_data.hpp" />
+    <ClInclude Include="source\features\glow.h" />
+    <ClInclude Include="source\features\noflash.h" />
+    <ClInclude Include="source\features\triggerbot.h" />
+    <ClInclude Include="source\features\rcs.h" />
+    <ClInclude Include="source\features\aimbot.h" />
+    <ClInclude Include="source\globals\globals.h" />
+    <ClInclude Include="source\menu\menu.h" />
+    <ClInclude Include="source\menu\sky_menu.h" />
+    <ClInclude Include="source\menu\profile.h" />
+    <ClInclude Include="source\menu\stopped_host.h" />
+    <ClInclude Include="source\features\shadowplay\ShadowPlayPatch.hpp" />
+    <ClInclude Include="source\features\shadowplay\ManualMap.hpp" />
+    <ClInclude Include="source\features\shadowplay\NvidiaProtectBytes.hpp" />
+    <ClInclude Include="source\radar\radar_web.hpp" />
+    <ClInclude Include="source\vesta\inter_font.hpp" />
+    <ClInclude Include="source\memory\memory.h" />
+    <ClInclude Include="$(StoppedGuiRoot)imconfig.h" />
+    <ClInclude Include="$(StoppedGuiRoot)imgui.h" />
+    <ClInclude Include="$(StoppedGuiRoot)backends\imgui_impl_dx11.h" />
+    <ClInclude Include="$(StoppedGuiRoot)backends\imgui_impl_win32.h" />
+    <ClInclude Include="$(StoppedGuiRoot)imgui_internal.h" />
+    <ClInclude Include="$(StoppedGuiRoot)imstb_rectpack.h" />
+    <ClInclude Include="$(StoppedGuiRoot)imstb_textedit.h" />
+    <ClInclude Include="$(StoppedGuiRoot)imstb_truetype.h" />
+    <ClInclude Include="$(StoppedGuiRoot)examples\example_win32_directx11\Options.hpp" />
+    <ClInclude Include="$(StoppedGuiRoot)examples\example_win32_directx11\fonts.hpp" />
+    <ClInclude Include="$(StoppedGuiRoot)examples\example_win32_directx11\FontAwesome.hpp" />
+    <ClInclude Include="$(StoppedGuiRoot)examples\example_win32_directx11\FontAwesome6.hpp" />
+    <ClInclude Include="$(StoppedGuiRoot)examples\example_win32_directx11\Fonts\ImageBytes.hpp" />
+    <ClInclude Include="$(StoppedGuiRoot)examples\example_win32_directx11\Fonts\PhotoBytes.hpp" />
+    <ClInclude Include="source\threads\threads.h" />
+    <ClInclude Include="source\sky.ico" />
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(StoppedGuiRoot);$(StoppedGuiRoot)backends;$(StoppedGuiRoot)examples\example_win32_directx11;$(ProjectDir)source\menu;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;dxgi.lib;winhttp.lib;dwmapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="source\vesta\vesta.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(StoppedGuiRoot)examples\packages\Microsoft.DXSDK.D3DX.9.29.952.8\build\native\Microsoft.DXSDK.D3DX.targets" Condition="Exists('$(StoppedGuiRoot)examples\packages\Microsoft.DXSDK.D3DX.9.29.952.8\build\native\Microsoft.DXSDK.D3DX.targets')" />
+  </ImportGroup>
+  <Target Name="CheckStoppedGuiSources" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(StoppedGuiRoot)examples\example_win32_directx11\main.cpp')" Text="Stopped Gui Cs2 source folder not found. Set StoppedGuiRoot to the original folder, including the trailing slash." />
+    <Error Condition="!Exists('$(StoppedGuiRoot)examples\packages\Microsoft.DXSDK.D3DX.9.29.952.8\build\native\Microsoft.DXSDK.D3DX.targets')" Text="The original Stopped Gui Cs2 D3DX package is missing." />
+  </Target>
+</Project>
